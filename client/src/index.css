@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Tier 1: Brand palette derived from Virtual Intelligence Studio logo */
+  --vi-cyan: #0284c7;
+  --vi-cyan-bright: #38bdf8;
+  --vi-blue: #2563eb;
+  --vi-violet: #7c3aed;
+  --vi-purple: #6d28d9;
+  --vi-navy: #070b1e;
+  --vi-midnight: #0d1433;
+
+  /* Tier 2: Semantic tokens */
+  --color-accent: var(--vi-blue);
+  --color-accent-strong: var(--vi-violet);
+  --surface-canvas: #f4f7fc;
+  --surface-card: #ffffff;
+  --surface-muted: #eef3fb;
+  --ui-border: #dce4f2;
+  --ui-text: #0f172a;
+  --ui-text-muted: #475569;
+
+  /* Tier 3: Browser UI theming */
+  color-scheme: light;
+  accent-color: var(--color-accent);
+  scrollbar-color: #64748b #e2e8f0;
+}
+
+::selection {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+@layer base {
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--ui-text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-[#dce4f2] bg-white p-5 shadow-sm ring-1 ring-slate-900/[0.03];
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100;
+  }
+
+  .input:not([type="range"]):user-invalid {
+    border-color: #e11d48;
+  }
+
+  .btn-primary {
+    @apply rounded-xl bg-gradient-to-r from-sky-600 via-blue-600 to-violet-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition hover:from-sky-700 hover:via-blue-700 hover:to-violet-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600;
+  }
+
+  .btn-secondary {
+    @apply rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+
+  .vi-gradient-text {
+    background-image: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .vi-logo-pill {
+    @apply inline-flex items-center justify-center rounded-xl bg-white/95 p-1.5 shadow-sm ring-1 ring-blue-200/70;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn-primary,
+  .btn-secondary,
+  .card,
+  .input {
+    border: 1px solid CanvasText;
+  }
+
+  .vi-gradient-text {
+    color: CanvasText;
+    background-image: none;
+  }
+}

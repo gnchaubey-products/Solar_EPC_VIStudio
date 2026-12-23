@@ -1,0 +1,26 @@
+{
+  "name": "solar-epc-vistudio",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "build": "npm install --prefix server && npm install --prefix client && npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "build:client": "npm run build --prefix client",
+    "deploy": "wrangler deploy",
+    "seed": "npm run seed --prefix server"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "dependencies": {
+    "ejs": "^5.0.2",
+    "puppeteer": "^24.43.0"
+  }
+}

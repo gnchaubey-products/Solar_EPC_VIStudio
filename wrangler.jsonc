@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vi-solar-mgmt",
+  "main": "worker.js",
+  "compatibility_date": "2025-10-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./client/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "vars": {
+    "APP_NAME": "VI-Solar-Mgmt",
+    "BRAND_NAME": "Virtual Intelligence Studio",
+    "ALLOW_DEMO_MODE": "true",
+    "ALLOW_PUBLIC_REGISTRATION": "true"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
