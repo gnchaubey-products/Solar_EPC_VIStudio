@@ -58,9 +58,7 @@ export default function Header({ onMenuClick = () => {} }) {
       <div className="flex min-w-0 items-center gap-3 sm:gap-4">
         <div className="shrink-0">
           {user?.logo ? (
-            <div className="flex items-center justify-center rounded-xl bg-slate-50 p-2 ring-1 ring-blue-100">
-              <img src={user.logo} alt="Company logo" className="h-10 max-w-xs object-contain" />
-            </div>
+            <img src={user.logo} alt="Company logo" className="h-12 max-w-[180px] object-contain" />
           ) : (
             <Logo size="medium" showText={true} />
           )}

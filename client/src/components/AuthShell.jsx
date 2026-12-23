@@ -1,6 +1,7 @@
 import { CheckCircle2, Shield, Zap, Users, BarChart3 } from "lucide-react";
 import loginBg from "../assets/login-bg.png";
-import viLogo from "../assets/vi-studio-logo.png";
+import logoDark from "../assets/logo_vistudio.png";
+import logoTransparent from "../assets/logo_vistudio_transparent.png";
 
 export default function AuthShell({ eyebrow = "VI STUDIO", title, subtitle, children, rightPanelClassName = "max-w-md" }) {
   return (
@@ -29,13 +30,11 @@ export default function AuthShell({ eyebrow = "VI STUDIO", title, subtitle, chil
           <div className="relative z-10 space-y-10 px-12 py-14">
             {/* VI Studio Logo & Brand */}
             <div className="flex items-center gap-4">
-              <div className="rounded-2xl bg-white px-3 py-2 shadow-xl shadow-blue-900/50 ring-2 ring-sky-400/40">
-                <img
-                  src={viLogo}
-                  alt="Virtual Intelligence Studio Logo"
-                  className="h-14 w-auto object-contain"
-                />
-              </div>
+              <img
+                src={logoDark}
+                alt="Virtual Intelligence Studio Logo"
+                className="h-20 w-auto object-contain"
+              />
               <div>
                 <div className="text-2xl font-extrabold tracking-tight text-white">VI STUDIO</div>
                 <div className="text-xs font-semibold uppercase tracking-[0.22em] text-sky-300">
@@ -111,9 +110,7 @@ export default function AuthShell({ eyebrow = "VI STUDIO", title, subtitle, chil
         {/* RIGHT SIDE - Form */}
         <section className="flex flex-col items-center justify-center bg-gradient-to-br from-[#f4f7fc] via-white to-[#ede9fe]/40 px-4 py-12 sm:px-6 lg:px-12">
           <div className="mb-6 flex items-center gap-3 lg:hidden">
-            <div className="rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-blue-100">
-              <img src={viLogo} alt="Virtual Intelligence Studio Logo" className="h-12 w-auto object-contain" />
-            </div>
+            <img src={logoTransparent} alt="Virtual Intelligence Studio Logo" className="h-14 w-auto object-contain" />
             <div>
               <p className="text-lg font-extrabold tracking-tight text-slate-900">VI Studio</p>
               <p className="text-xs font-semibold uppercase tracking-widest text-blue-700">Solar EPC Mgmt</p>

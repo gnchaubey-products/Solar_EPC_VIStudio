@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck, CheckCircle2, AlertCircle } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import AuthShell from "../components/AuthShell";
-import viLogo from "../assets/vi-studio-logo.png";
+import logoTransparent from "../assets/logo_vistudio_transparent.png";
 
 const DEMO_ACCOUNTS = [
   { label: "Admin", email: "admin@vistudio.com", pass: "admin123" },
@@ -63,10 +63,8 @@ export default function LoginPage() {
       subtitle="Manage leads, solar EPC projects, DISCOM inspections, stock, expenses, invoices, and subsidies from one smart dashboard."
     >
       <div className="rounded-3xl border border-[#dce4f2] bg-white p-8 shadow-xl shadow-blue-900/[0.06] ring-1 ring-slate-100">
-        <div className="mb-7 flex flex-col items-center text-center">
-          <div className="mb-4 rounded-2xl bg-gradient-to-br from-sky-50 via-blue-50 to-violet-50 p-3 ring-1 ring-blue-100">
-            <img src={viLogo} alt="VI Studio" className="h-12 w-auto object-contain" />
-          </div>
+        <div className="mb-6 flex flex-col items-center text-center">
+          <img src={logoTransparent} alt="VI Studio" className="mb-3 h-16 w-auto object-contain" />
           <h2 className="text-2xl font-bold text-slate-900">Sign in to VI Studio</h2>
           <p className="mt-1.5 text-sm text-slate-600">
             Access your <span className="font-semibold text-blue-700">VI-Solar-Mgmt</span> workspace

@@ -1,6 +1,6 @@
 import { BarChart3, Boxes, FileText, LayoutDashboard, Settings, ShieldCheck, Users, Wallet, Target, ClipboardCheck } from "lucide-react";
 import { NavLink } from "react-router-dom";
-import viLogo from "../assets/vi-studio-logo.png";
+import logoDark from "../assets/logo_vistudio.png";
 
 const navItems = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -35,22 +35,20 @@ export default function Sidebar({ mobileOpen = false, onClose = () => {} }) {
         {/* Subtle neural cyan-to-violet top glow */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-sky-500/20 via-violet-600/10 to-transparent" />
 
-        <div className="relative flex items-center justify-between border-b border-white/10 p-5 md:block">
-          <div>
-            <div className="inline-flex w-full items-center justify-center rounded-2xl bg-white px-3 py-2 shadow-lg shadow-blue-900/40 ring-1 ring-sky-300/40">
-              <img
-                src={viLogo}
-                alt="Virtual Intelligence Studio"
-                className="h-14 w-auto object-contain"
-              />
-            </div>
-            <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.28em] text-sky-300">
+        <div className="relative flex items-center justify-between border-b border-white/10 px-5 py-5 md:block">
+          <div className="flex flex-col items-center text-center">
+            <img
+              src={logoDark}
+              alt="Virtual Intelligence Studio"
+              className="h-24 w-auto object-contain"
+            />
+            <p className="mt-2.5 text-[11px] font-bold uppercase tracking-[0.28em] text-sky-300">
               VI Studio
             </p>
             <h1 className="mt-1 text-lg font-extrabold tracking-tight text-white">
               Solar EPC Mgmt
             </h1>
-            <p className="mt-1 text-xs leading-relaxed text-slate-300">
+            <p className="mt-0.5 text-xs leading-relaxed text-slate-300">
               Virtual Intelligence Operations Hub
             </p>
           </div>

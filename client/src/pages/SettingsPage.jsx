@@ -3,6 +3,7 @@ import { Building2, CheckCircle2, Download, Mail, Phone, RefreshCw, Save, UserCi
 import { Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import api from "../api/api";
 import { useAuth } from "../context/AuthContext";
+import logoTransparent from "../assets/logo_vistudio_transparent.png";
 
 function ToggleRow({ label, enabled, onChange }) {
   return (
@@ -267,8 +268,11 @@ export default function SettingsPage() {
       {error ? <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 shadow-sm">{error}</div> : null}
       <footer className="rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-950 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="inline-flex items-center gap-2 font-semibold"><CheckCircle2 className="h-4 w-4" />All systems operational</p>
-          <p className="font-medium">VI Studio Solar EPC v2.5.0 · VI-Solar-Mgmt</p>
+          <p className="inline-flex items-center gap-2 font-semibold"><CheckCircle2 className="h-4 w-4 text-blue-700" />All systems operational</p>
+          <div className="flex items-center gap-2.5">
+            <img src={logoTransparent} alt="VI Studio" className="h-7 w-auto object-contain" />
+            <p className="font-medium">VI Studio Solar EPC v2.5.0 · VI-Solar-Mgmt</p>
+          </div>
         </div>
       </footer>
     </div>
