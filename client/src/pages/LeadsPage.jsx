@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import api from "../api/api";
 import { useAuth } from "../context/AuthContext";
@@ -101,7 +101,9 @@ export default function LeadsPage() {
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(1);
   const [total, setTotal] = useState(0);
+  const detailRef = useRef(null);
   const [statusUpdate, setStatusUpdate] = useState("");
+  const [statusMessage, setStatusMessage] = useState("");
   const [conversionMessage, setConversionMessage] = useState("");
 
   const isAdmin = user?.role === "admin";
@@ -226,6 +228,9 @@ export default function LeadsPage() {
 
   const openLead = (lead) => {
     navigate(`/leads/${lead._id}`);
+    setTimeout(() => {
+      detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
   };
 
   const handleFormChange = (field, value) => {
@@ -270,13 +275,14 @@ export default function LeadsPage() {
   };
 
   const updateLeadStatus = async (leadId, nextStatus) => {
+    setStatusMessage("");
     try {
       await api.put(`/leads/${leadId}/status`, { status: nextStatus });
-      setStatusUpdate("Lead status updated.");
+      setStatusMessage("Lead status updated successfully.");
       await fetchLeads(page);
       await fetchLeadDetails(leadId);
     } catch (error) {
-      setStatusUpdate(error.response?.data?.message || "Unable to update lead status.");
+      setStatusMessage(error.response?.data?.message || "Unable to update lead status.");
     }
   };
 
@@ -348,11 +354,11 @@ export default function LeadsPage() {
         </div>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
-        <div className="space-y-6">
+      <div className="grid min-w-0 grid-cols-1 gap-6">
+        <div className="min-w-0 space-y-6">
           <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
-            <div className="grid gap-3 lg:grid-cols-5">
-              <div className="relative lg:col-span-2">
+            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-5">
+              <div className="relative md:col-span-2 lg:col-span-2">
                 <Search className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-slate-400" />
                 <input
                   className="input pl-10"
@@ -373,7 +379,7 @@ export default function LeadsPage() {
                   <option key={source} value={source}>{source}</option>
                 ))}
               </select>
-              <button type="button" onClick={resetFilters} className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 font-semibold text-slate-700 hover:bg-slate-50">
+              <button type="button" onClick={resetFilters} className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold text-slate-700 hover:bg-slate-50">
                 <Filter className="h-4 w-4" />
                 Reset
               </button>
@@ -394,20 +400,20 @@ export default function LeadsPage() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-            <div className="overflow-x-auto">
-              <table className="min-w-full text-left text-sm">
+          <div className="min-w-0 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+            <div className="w-full overflow-x-auto">
+              <table className="w-full min-w-[920px] text-left text-sm">
                 <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                   <tr>
-                    <th className="px-4 py-3">Lead ID</th>
-                    <th className="px-4 py-3">Customer</th>
-                    <th className="px-4 py-3">Phone</th>
-                    <th className="px-4 py-3">Email</th>
-                    <th className="px-4 py-3">Source</th>
-                    <th className="px-4 py-3">Rep</th>
-                    <th className="px-4 py-3">Status</th>
-                    <th className="px-4 py-3">Created</th>
-                    <th className="px-4 py-3 text-right">Action</th>
+                    <th className="whitespace-nowrap px-4 py-3">Lead ID</th>
+                    <th className="whitespace-nowrap px-4 py-3">Customer</th>
+                    <th className="whitespace-nowrap px-4 py-3">Phone</th>
+                    <th className="whitespace-nowrap px-4 py-3">Email</th>
+                    <th className="whitespace-nowrap px-4 py-3">Source</th>
+                    <th className="whitespace-nowrap px-4 py-3">Rep</th>
+                    <th className="whitespace-nowrap px-4 py-3">Status</th>
+                    <th className="whitespace-nowrap px-4 py-3">Created</th>
+                    <th className="whitespace-nowrap px-4 py-3 text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -417,23 +423,23 @@ export default function LeadsPage() {
                     </tr>
                   ) : leads.length ? (
                     leads.map((lead) => (
-                      <tr key={lead._id} className={`border-t border-slate-100 transition hover:bg-slate-50 ${selectedLead?._id === lead._id ? "bg-blue-50/40" : ""}`}>
-                        <td className="px-4 py-4 font-semibold text-slate-900">{lead.leadCode || lead._id}</td>
+                      <tr key={lead._id} className={`border-t border-slate-100 transition hover:bg-slate-50 ${selectedLead?._id === lead._id ? "bg-blue-50/50" : ""}`}>
+                        <td className="whitespace-nowrap px-4 py-4 font-semibold text-slate-900">{lead.leadCode || lead._id}</td>
                         <td className="px-4 py-4">
-                          <p className="font-medium text-slate-900">{lead.customerName}</p>
+                          <p className="whitespace-nowrap font-medium text-slate-900">{lead.customerName}</p>
                           <p className="text-xs text-slate-500">{lead.address || "-"}</p>
                         </td>
-                        <td className="px-4 py-4 text-slate-700">{lead.phoneNumber || "-"}</td>
-                        <td className="px-4 py-4 text-slate-700">{lead.email || "-"}</td>
-                        <td className="px-4 py-4 text-slate-700">{lead.leadSource || "-"}</td>
-                        <td className="px-4 py-4 text-slate-700">{lead.assignedSalespersonName || "-"}</td>
-                        <td className="px-4 py-4">
-                          <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${badgeStyles[lead.status] || "bg-slate-100 text-slate-700"}`}>
+                        <td className="whitespace-nowrap px-4 py-4 text-slate-700">{lead.phoneNumber || "-"}</td>
+                        <td className="whitespace-nowrap px-4 py-4 text-slate-700">{lead.email || "-"}</td>
+                        <td className="whitespace-nowrap px-4 py-4 text-slate-700">{lead.leadSource || "-"}</td>
+                        <td className="whitespace-nowrap px-4 py-4 text-slate-700">{lead.assignedSalespersonName || "-"}</td>
+                        <td className="whitespace-nowrap px-4 py-4">
+                          <span className={`inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${badgeStyles[lead.status] || "bg-slate-100 text-slate-700"}`}>
                             {lead.status}
                           </span>
                         </td>
-                        <td className="px-4 py-4 text-slate-700">{formatDate(lead.createdAt)}</td>
-                        <td className="px-4 py-4">
+                        <td className="whitespace-nowrap px-4 py-4 text-slate-700">{formatDate(lead.createdAt)}</td>
+                        <td className="whitespace-nowrap px-4 py-4">
                           <div className="flex items-center justify-end gap-2">
                             <button
                               type="button"
@@ -492,14 +498,14 @@ export default function LeadsPage() {
           </div>
         </div>
 
-        <aside className="space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
+        <aside ref={detailRef} className="min-w-0 space-y-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">Lead Profile</p>
-              <h2 className="mt-2 text-xl font-bold text-slate-900">Details</h2>
+              <h2 className="mt-1 text-xl font-bold text-slate-900">Details</h2>
             </div>
             {selectedLead ? (
-              <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${badgeStyles[selectedLead.status] || "bg-slate-100 text-slate-700"}`}>
+              <span className={`inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${badgeStyles[selectedLead.status] || "bg-slate-100 text-slate-700"}`}>
                 {selectedLead.status}
               </span>
             ) : null}
@@ -511,28 +517,30 @@ export default function LeadsPage() {
             </div>
           ) : selectedLead ? (
             <>
-              <div className="rounded-2xl bg-gradient-to-br from-[#070B1E] via-blue-950 to-violet-950 p-5 text-white">
-                <p className="text-xs uppercase tracking-[0.24em] text-blue-200">{selectedLead.leadCode}</p>
-                <h3 className="mt-2 text-2xl font-black">{selectedLead.customerName}</h3>
-                <p className="mt-1 text-sm text-white/80">{selectedLead.cityState || selectedLead.address || "-"}</p>
-                <div className="mt-4 flex flex-wrap gap-2 text-xs text-white/80">
-                  <span className="rounded-full bg-white/10 px-3 py-1">{stageLabels[selectedLead.status] || selectedLead.status}</span>
-                  <span className="rounded-full bg-white/10 px-3 py-1">{selectedLead.leadSource || "Website"}</span>
-                  <span className="rounded-full bg-white/10 px-3 py-1">{selectedLead.systemRequirementKw || 0} kW</span>
+              <div className="flex flex-col gap-4 rounded-2xl bg-gradient-to-br from-[#070B1E] via-blue-950 to-violet-950 p-5 text-white sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <p className="text-xs uppercase tracking-[0.24em] text-sky-300">{selectedLead.leadCode}</p>
+                  <h3 className="mt-1.5 text-2xl font-black">{selectedLead.customerName}</h3>
+                  <p className="mt-1 text-sm text-white/80">{selectedLead.cityState || selectedLead.address || "-"}</p>
+                </div>
+                <div className="flex flex-wrap gap-2 text-xs text-white/90">
+                  <span className="rounded-full bg-white/15 px-3 py-1 font-medium">{stageLabels[selectedLead.status] || selectedLead.status}</span>
+                  <span className="rounded-full bg-white/15 px-3 py-1 font-medium">{selectedLead.leadSource || "Website"}</span>
+                  <span className="rounded-full bg-white/15 px-3 py-1 font-medium">{selectedLead.systemRequirementKw || 0} kW</span>
                 </div>
               </div>
 
-              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
-                <div className="rounded-2xl border border-slate-200 p-4">
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="min-w-0 rounded-2xl border border-slate-200 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Customer Information</p>
-                  <div className="mt-3 space-y-2 text-sm text-slate-700">
-                    <p className="flex items-center gap-2"><Phone className="h-4 w-4 text-slate-400" /> {selectedLead.phoneNumber || "-"}</p>
-                    <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-slate-400" /> {selectedLead.email || "-"}</p>
-                    <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-slate-400" /> {selectedLead.address || "-"}</p>
-                    <p className="flex items-center gap-2"><User2 className="h-4 w-4 text-slate-400" /> {selectedLead.assignedSalespersonName || "Unassigned"}</p>
+                  <div className="mt-3 space-y-2.5 text-sm text-slate-700">
+                    <p className="flex items-center gap-2 break-words"><Phone className="h-4 w-4 shrink-0 text-blue-500" /> <span>{selectedLead.phoneNumber || "-"}</span></p>
+                    <p className="flex items-center gap-2 break-all"><Mail className="h-4 w-4 shrink-0 text-blue-500" /> <span>{selectedLead.email || "-"}</span></p>
+                    <p className="flex items-center gap-2 break-words"><MapPin className="h-4 w-4 shrink-0 text-blue-500" /> <span>{selectedLead.address || "-"}</span></p>
+                    <p className="flex items-center gap-2 break-words"><User2 className="h-4 w-4 shrink-0 text-blue-500" /> <span>{selectedLead.assignedSalespersonName || "Unassigned"}</span></p>
                   </div>
                 </div>
-                <div className="rounded-2xl border border-slate-200 p-4">
+                <div className="min-w-0 rounded-2xl border border-slate-200 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Lead Workflow</p>
                   <div className="mt-3 space-y-3">
                     <select className="input" value={statusUpdate} onChange={(e) => setStatusUpdate(e.target.value)}>
@@ -543,7 +551,7 @@ export default function LeadsPage() {
                     <button
                       type="button"
                       onClick={() => updateLeadStatus(selectedLead._id, statusUpdate)}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 font-semibold text-white hover:bg-slate-800"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 via-blue-600 to-violet-600 px-4 py-2.5 font-semibold text-white shadow-sm transition hover:from-sky-700 hover:via-blue-700 hover:to-violet-700"
                     >
                       <ShieldCheck className="h-4 w-4" />
                       Update Status
@@ -554,15 +562,15 @@ export default function LeadsPage() {
               </div>
 
               {selectedLead.status === "Confirmed" ? (
-                <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4">
+                <div className="flex flex-col gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-2 text-blue-900">
-                    <CircleDollarSign className="h-4 w-4" />
+                    <CircleDollarSign className="h-4 w-4 shrink-0" />
                     <p className="font-semibold">Confirmed lead ready for project conversion</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => convertLead(selectedLead._id)}
-                    className="mt-3 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-3 font-semibold text-white hover:bg-blue-700"
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 font-semibold text-white hover:bg-blue-700"
                   >
                     Convert to Project
                     <ArrowRight className="h-4 w-4" />
@@ -571,37 +579,36 @@ export default function LeadsPage() {
               ) : null}
 
               {conversionMessage ? <div className="rounded-2xl bg-blue-50 p-4 text-sm text-blue-700">{conversionMessage}</div> : null}
-              {statusUpdate ? <div className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">{statusUpdate}</div> : null}
+              {statusMessage ? <div className="rounded-2xl bg-blue-50 p-4 text-sm text-blue-800 ring-1 ring-blue-200">{statusMessage}</div> : null}
 
-              <div className="rounded-2xl border border-slate-200 p-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Lead Activity Timeline</p>
-                <div className="mt-4 space-y-4">
-                  {(selectedLead.activityTimeline || []).length ? (
-                    selectedLead.activityTimeline.map((item, index) => (
-                      <div key={`${item.at || index}`} className="flex gap-3">
-                        <div className="mt-1 h-2.5 w-2.5 rounded-full bg-blue-500" />
-                        <div>
-                          <p className="text-sm font-semibold text-slate-900">{item.type}</p>
-                          <p className="text-sm text-slate-600">{item.message}</p>
-                          <p className="text-xs text-slate-400">{item.by || "System"} {item.at ? `• ${formatTime(item.at)}` : ""}</p>
+              <div className="grid gap-4 lg:grid-cols-3">
+                <div className="min-w-0 rounded-2xl border border-slate-200 p-4">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Lead Activity Timeline</p>
+                  <div className="mt-4 space-y-4">
+                    {(selectedLead.activityTimeline || []).length ? (
+                      selectedLead.activityTimeline.map((item, index) => (
+                        <div key={`${item.at || index}`} className="flex gap-3">
+                          <div className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-blue-500" />
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-slate-900">{item.type}</p>
+                            <p className="text-sm text-slate-600 break-words">{item.message}</p>
+                            <p className="text-xs text-slate-400">{item.by || "System"} {item.at ? `• ${formatTime(item.at)}` : ""}</p>
+                          </div>
                         </div>
-                      </div>
-                    ))
-                  ) : (
-                    <p className="text-sm text-slate-500">No activity yet.</p>
-                  )}
+                      ))
+                    ) : (
+                      <p className="text-sm text-slate-500">No activity yet.</p>
+                    )}
+                  </div>
                 </div>
-              </div>
-
-              <div className="grid gap-3 md:grid-cols-2">
-                <div className="rounded-2xl border border-slate-200 p-4">
+                <div className="min-w-0 rounded-2xl border border-slate-200 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Communication History</p>
                   <div className="mt-3 space-y-3">
                     {(selectedLead.communicationHistory || []).length ? (
                       selectedLead.communicationHistory.map((item, index) => (
                         <div key={`${item.at || index}`} className="rounded-xl bg-slate-50 p-3">
                           <p className="text-sm font-semibold text-slate-900">{item.channel || "Note"}</p>
-                          <p className="text-sm text-slate-600">{item.note}</p>
+                          <p className="text-sm text-slate-600 break-words">{item.note}</p>
                           <p className="text-xs text-slate-400">{item.by || "System"} {item.at ? `• ${formatTime(item.at)}` : ""}</p>
                         </div>
                       ))
@@ -610,12 +617,13 @@ export default function LeadsPage() {
                     )}
                   </div>
                 </div>
-                <div className="rounded-2xl border border-slate-200 p-4">
+                <div className="min-w-0 rounded-2xl border border-slate-200 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Documents</p>
                   <div className="mt-3 space-y-3 text-sm text-slate-700">
                     {selectedLead.electricityBill?.path ? (
                       <a href={selectedLead.electricityBill.path} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 hover:bg-slate-100">
-                        <FileText className="h-4 w-4 text-slate-500" /> Electricity Bill
+                        <FileText className="h-4 w-4 shrink-0 text-blue-500" />
+                        <span className="truncate">Electricity Bill</span>
                       </a>
                     ) : (
                       <p className="text-slate-500">No electricity bill uploaded.</p>
@@ -624,34 +632,33 @@ export default function LeadsPage() {
                 </div>
               </div>
 
-              <div className="grid gap-3 md:grid-cols-2">
-                <div className="rounded-2xl border border-slate-200 p-4">
+              <div className="grid gap-4 md:grid-cols-3">
+                <div className="min-w-0 rounded-2xl border border-slate-200 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Site Survey</p>
                   <div className="mt-3 space-y-2 text-sm text-slate-700">
                     <p>Survey Date: {selectedLead.siteSurvey?.surveyDate || "-"}</p>
                     <p>Surveyor: {selectedLead.siteSurvey?.surveyor || "-"}</p>
                     <p>Roof Condition: {selectedLead.siteSurvey?.roofCondition || "-"}</p>
                     <p>Shadow Analysis: {selectedLead.siteSurvey?.shadowAnalysis || "-"}</p>
-                    <p>Notes: {selectedLead.siteSurvey?.notes || "-"}</p>
+                    <p className="break-words">Notes: {selectedLead.siteSurvey?.notes || "-"}</p>
                   </div>
                 </div>
-                <div className="rounded-2xl border border-slate-200 p-4">
+                <div className="min-w-0 rounded-2xl border border-slate-200 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Proposal / Quotation</p>
                   <div className="mt-3 space-y-2 text-sm text-slate-700">
                     <p>Proposal Amount: Rs {Number(selectedLead.proposal?.amount || 0).toLocaleString("en-IN")}</p>
                     <p>Validity: {selectedLead.proposal?.validity || "-"}</p>
-                    <p>Notes: {selectedLead.proposal?.notes || "-"}</p>
+                    <p className="break-words">Notes: {selectedLead.proposal?.notes || "-"}</p>
                   </div>
                 </div>
-              </div>
-
-              <div className="rounded-2xl border border-slate-200 p-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Assigned / Conversion</p>
-                <div className="mt-3 grid gap-2 text-sm text-slate-700">
-                  <p>Assigned Salesperson: {selectedLead.assignedSalespersonName || "-"}</p>
-                  <p>Lead Source: {selectedLead.leadSource || "-"}</p>
-                  <p>Converted Project ID: {selectedLead.convertedProjectId || "-"}</p>
-                  <p>Created: {formatDate(selectedLead.createdAt)}</p>
+                <div className="min-w-0 rounded-2xl border border-slate-200 p-4">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Assigned / Conversion</p>
+                  <div className="mt-3 space-y-2 text-sm text-slate-700">
+                    <p>Assigned Salesperson: {selectedLead.assignedSalespersonName || "-"}</p>
+                    <p>Lead Source: {selectedLead.leadSource || "-"}</p>
+                    <p className="break-all">Converted Project ID: {selectedLead.convertedProjectId || "-"}</p>
+                    <p>Created: {formatDate(selectedLead.createdAt)}</p>
+                  </div>
                 </div>
               </div>
             </>
