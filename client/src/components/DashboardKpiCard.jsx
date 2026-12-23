@@ -23,7 +23,7 @@ export default function DashboardKpiCard({
       <div className="relative flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{title}</p>
-          <p className="mt-2 text-xl font-bold tracking-tight text-slate-900 tabular-nums xl:text-2xl">{value}</p>
+          <p className="mt-2 break-words text-lg font-bold tracking-tight text-slate-900 tabular-nums 2xl:text-2xl">{value}</p>
           <p className="mt-1 text-xs font-medium text-slate-600">{subtitle}</p>
           <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-2 py-1 text-xs font-bold text-blue-800 ring-1 ring-blue-200/80">
             <span className="tabular-nums">{growth}</span>

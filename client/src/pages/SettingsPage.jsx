@@ -146,7 +146,7 @@ export default function SettingsPage() {
             <div className="h-28"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={apiUsageData} dataKey="value" innerRadius={30} outerRadius={44} stroke="none">{apiUsageData.map((e) => <Cell key={e.name} fill={e.color} />)}</Pie></PieChart></ResponsiveContainer><p className="-mt-3 text-center text-xs font-semibold text-slate-700">API Usage {settings.account.apiUsagePct}%</p></div>
             <div className="h-28"><ResponsiveContainer width="100%" height="100%"><LineChart data={loginActivity}><Tooltip /><Line dataKey="logins" stroke="#7c3aed" strokeWidth={2} dot={false} /></LineChart></ResponsiveContainer><p className="-mt-3 text-center text-xs font-semibold text-slate-700">Monthly Login Activity</p></div>
           </div>
-          <p className="mt-2 rounded-xl bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 ring-1 ring-blue-200">WhatsApp Credits Remaining: {settings.account.whatsappCreditsRemaining.toLocaleString("en-IN")}</p>
+          <p className="mt-6 rounded-xl bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-800 ring-1 ring-blue-200">WhatsApp Credits Remaining: {settings.account.whatsappCreditsRemaining.toLocaleString("en-IN")}</p>
         </div>
       </section>
 
