@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import api from "../api/api";
 import { useAuth } from "../context/AuthContext";
 import { FileText, AlertCircle, Play, CheckCircle2, Pause, XCircle, Eye, Trash2, Plus, Calendar, Filter } from "lucide-react";
@@ -443,8 +443,8 @@ export default function ProjectsPage() {
               </thead>
               <tbody>
                 {filteredProjects.map((project) => (
-                  <>
-                  <tr key={project._id} className="border-b border-slate-200 hover:bg-slate-50 transition">
+                  <Fragment key={project._id}>
+                  <tr className="border-b border-slate-200 hover:bg-slate-50 transition">
                     <td className="px-6 py-4">
                       <div>
                         <p className="font-medium text-slate-900">{project.name}</p>
@@ -633,7 +633,7 @@ export default function ProjectsPage() {
                       </td>
                     </tr>
                   )}
-                  </>
+                  </Fragment>
                 ))}
               </tbody>
             </table>

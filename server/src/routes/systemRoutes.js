@@ -3,12 +3,23 @@ const mongoose = require("mongoose");
 const User = require("../models/User");
 const Company = require("../models/Company");
 const { protect } = require("../middleware/authMiddleware");
+const { demoUsers, demoProjects } = require("../data/sampleData");
 
 const router = express.Router();
+let demoSettingsStore = null;
 
 const isValidObjectId = (value) => mongoose.Types.ObjectId.isValid(value);
 
 const getUserFromRequest = async (req) => {
+  if (mongoose.connection.readyState !== 1) {
+    return (
+      demoUsers.find((u) => String(u._id) === String(req.user?.id)) ||
+      demoUsers.find((u) => u.email === (req.user?.email || "").toLowerCase()) ||
+      req.user ||
+      null
+    );
+  }
+
   const userId = req.user?.id;
 
   if (userId && isValidObjectId(userId)) {
@@ -187,6 +198,12 @@ const migrateCompanyName = async (oldName, newName) => {
 
 router.get("/settings", protect, async (req, res) => {
   const user = await getUserFromRequest(req);
+  if (mongoose.connection.readyState !== 1) {
+    const defaults = getDefaultSettings(user, null);
+    defaults.account.teamMembersActive = demoUsers.filter((u) => u.isActive !== false).length;
+    defaults.account.projectsManaged = demoProjects.length;
+    return res.json(demoSettingsStore ? deepMerge(defaults, demoSettingsStore) : defaults);
+  }
   const company = await getUserCompany(user);
   const defaults = getDefaultSettings(user, company);
   const stored = company?.systemSettings || {};
@@ -197,6 +214,20 @@ router.get("/settings", protect, async (req, res) => {
 router.put("/settings", protect, async (req, res) => {
   const user = await getUserFromRequest(req);
   if (!user) return res.status(404).json({ message: "User not found" });
+
+  if (mongoose.connection.readyState !== 1) {
+    const defaults = getDefaultSettings(user, null);
+    const mergedIncoming = deepMerge(defaults, req.body || {});
+    demoSettingsStore = mergedIncoming;
+    const demoUser = demoUsers.find((u) => String(u._id) === String(user._id || user.id));
+    if (demoUser) {
+      demoUser.name = mergedIncoming.profile.fullName || demoUser.name;
+      demoUser.phone = mergedIncoming.profile.phone || demoUser.phone;
+      demoUser.designation = mergedIncoming.profile.role || demoUser.designation;
+      demoUser.company = mergedIncoming.profile.companyName || demoUser.company;
+    }
+    return res.json(mergedIncoming);
+  }
 
   let company = await getUserCompany(user);
   const previousCompanyName = company?.companyName || user.company || "";

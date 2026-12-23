@@ -23,7 +23,7 @@ export default function DashboardKpiCard({
       <div className="relative flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{title}</p>
-          <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{value}</p>
+          <p className="mt-2 text-xl font-bold tracking-tight text-slate-900 tabular-nums xl:text-2xl">{value}</p>
           <p className="mt-1 text-xs font-medium text-slate-600">{subtitle}</p>
           <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-2 py-1 text-xs font-bold text-blue-800 ring-1 ring-blue-200/80">
             <span className="tabular-nums">{growth}</span>
@@ -31,7 +31,7 @@ export default function DashboardKpiCard({
           </div>
         </div>
         <div
-          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-inner ring-1 ring-white/60 ${iconBgClass}`}
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl shadow-inner ring-1 ring-white/60 xl:h-12 xl:w-12 ${iconBgClass}`}
         >
           <Icon className="h-6 w-6" strokeWidth={2} />
         </div>

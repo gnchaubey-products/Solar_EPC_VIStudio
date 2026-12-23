@@ -54,15 +54,17 @@ export default function Header({ onMenuClick = () => {} }) {
   const displayName = user?.name || "VI Studio Admin";
 
   return (
-    <header className="mb-6 flex flex-col gap-4 rounded-2xl border border-[#dce4f2] bg-white p-4 shadow-md shadow-blue-900/[0.04] ring-1 ring-slate-100 md:flex-row md:items-center md:justify-between">
-      <div className="flex items-start gap-4">
-        {user?.logo ? (
-          <div className="flex items-center justify-center rounded-xl bg-slate-50 p-2 ring-1 ring-blue-100">
-            <img src={user.logo} alt="Company logo" className="h-10 max-w-xs object-contain" />
-          </div>
-        ) : (
-          <Logo size="medium" showText={true} />
-        )}
+    <header className="mb-6 flex flex-col gap-4 rounded-2xl border border-[#dce4f2] bg-white p-4 shadow-md shadow-blue-900/[0.04] ring-1 ring-slate-100 xl:flex-row xl:items-center xl:justify-between">
+      <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+        <div className="shrink-0">
+          {user?.logo ? (
+            <div className="flex items-center justify-center rounded-xl bg-slate-50 p-2 ring-1 ring-blue-100">
+              <img src={user.logo} alt="Company logo" className="h-10 max-w-xs object-contain" />
+            </div>
+          ) : (
+            <Logo size="medium" showText={true} />
+          )}
+        </div>
 
         <button
           type="button"
@@ -77,21 +79,21 @@ export default function Header({ onMenuClick = () => {} }) {
           </span>
         </button>
 
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
+        <div className="min-w-0">
+          <p className="truncate text-[11px] font-bold uppercase tracking-[0.16em] text-blue-700">
             VI Studio · Solar EPC Operations Hub
           </p>
-          <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+          <h2 className="truncate text-lg font-bold tracking-tight text-slate-900 sm:text-xl xl:text-2xl">
             Welcome back, {displayName}
           </h2>
-          <p className="mt-0.5 text-sm font-medium text-slate-500">
+          <p className="mt-0.5 truncate text-xs font-medium text-slate-500 sm:text-sm">
             Company: {user?.company || "Virtual Intelligence Studio"}
           </p>
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 md:flex-row md:items-center">
-        <div className="relative w-full min-w-[200px] md:w-64">
+      <div className="flex shrink-0 flex-wrap items-center gap-3 xl:flex-nowrap">
+        <div className="relative w-full min-w-[180px] sm:w-56 xl:w-60">
           <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             className="w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2.5 pl-9 pr-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-100"

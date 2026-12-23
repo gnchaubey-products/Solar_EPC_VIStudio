@@ -111,7 +111,7 @@ router.get("/stats", protect, async (req, res) => {
   const pipelineAnalytics = keyStages.map((k, idx) => {
     const projectsInStage = keyStageCounts[k];
     const prev = idx === 0 ? projectsInStage : keyStageCounts[keyStages[idx - 1]];
-    const conversionPct = prev ? Math.round((projectsInStage / prev) * 100) : 0;
+    const conversionPct = prev ? Math.min(100, Math.round((projectsInStage / prev) * 100)) : 0;
     const trendBase = 55 + Math.min(35, Math.round((projectsInStage / Math.max(1, projects.length)) * 100));
     const trend = Math.max(45, Math.min(92, trendBase));
     const funnelPct = idx === 0 ? 100 : Math.round((projectsInStage / Math.max(1, keyStageCounts[keyStages[0]])) * 100);
